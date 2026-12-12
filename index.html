@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisGuard Cyber Defense | אבטחת סייבר לארגונים ועסקים</title>
+
+  <!-- Google Fonts: Heebo & Inter for crisp Hebrew/Latin enterprise typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#060911',
+              900: '#0b101d',
+              850: '#101729',
+              800: '#162038',
+              700: '#202e4d'
+            },
+            crimson: {
+              500: '#ef233c',
+              600: '#d90429',
+              400: '#ff4d6d'
+            },
+            cyanpulse: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2'
+            }
+          },
+          boxShadow: {
+            'glow-crimson': '0 0 28px rgba(239, 35, 60, 0.28)',
+            'glow-cyan': '0 0 28px rgba(34, 211, 238, 0.22)',
+            'card-elevated': '0 20px 45px -15px rgba(0, 0, 0, 0.65)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom base styling and subtle grid background */
+    html {
+      scroll-behavior: smooth;
+      background-color: #060911;
+      color: #f1f5f9;
+      font-family: 'Heebo', 'Inter', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: #060911;
+    }
+
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .hero-radial {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(239, 35, 60, 0.16), transparent 45%),
+        radial-gradient(circle at 18% 75%, rgba(34, 211, 238, 0.14), transparent 48%),
+        #060911;
+    }
+
+    /* Smooth pulse indicator */
+    @keyframes radarPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.35;
+      }
+    }
+
+    .pulse-dot {
+      animation: radarPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian-950 text-slate-100 antialiased selection:bg-crimson-500 selection:text-white">
+
+  <!-- Top Utility Banner -->
+  <div class="bg-obsidian-900 border-b border-slate-800/80 text-xs text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span class="font-medium text-slate-200">מרכז ניטור ואיומים חי (SOC 24/7):</span>
+        <span class="text-cyanpulse-400 font-mono" id="live-threat-ticker">נחסמו 14,820 ניסיונות כופר ופישינג ביממה האחרונה</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span class="hidden sm:inline">תגובה מיידית לאירועי סייבר: <strong class="text-white font-mono">03-790-4400</strong></span>
+        <button type="button" onclick="openDemoModal('סקירת אבטחה דחופה')" class="text-crimson-400 hover:text-crimson-300 font-semibold transition">
+          הערכת סיכונים מהירה &larr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-xl border-b border-slate-800/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-600 flex items-center justify-center shadow-glow-crimson transition-transform duration-300 group-hover:scale-105">
+            <!-- Custom Shield SVG Logo -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              AEGIS<span class="text-crimson-500">GUARD</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-400">ENTERPRISE CYBER DEFENSE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="תפריט ראשי">
+          <!-- Solutions Dropdown Trigger -->
+          <div class="relative group" id="solutions-dropdown-wrapper">
+            <button
+              type="button"
+              id="solutions-dropdown-btn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-obsidian-800/80 flex items-center gap-1.5 transition"
+            >
+              <span>פתרונות אבטחה</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-cyanpulse-400 transition-transform duration-200" id="solutions-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              id="solutions-dropdown-menu"
+              class="hidden absolute right-0 mt-2 w-[540px] rounded-2xl bg-obsidian-900 border border-slate-700/90 shadow-card-elevated p-4 z-50"
+            >
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="selectSolutionAndScroll('network')" class="text-right p-3 rounded-xl hover:bg-obsidian-800 border border-transparent hover:border-slate-700 transition group/item">
+                  <div class="text-sm font-bold text-white group-hover/item:text-cyanpulse-400">אבטחת רשת (NGFW)</div>
+                  <p class="text-xs text-slate-400 mt-0.5">חומות אש מתקדמות, מניעת חדירות והגנה על סניפים ורשתות.</p>
+                </button>
+                <button type="button" onclick="selectSolutionAndScroll('cloud')" class="text-right p-3 rounded-xl hover:bg-obsidian-800 border border-transparent hover:border-slate-700 transition group/item">
+                  <div class="text-sm font-bold text-white group-hover/item:text-cyanpulse-400">אבטחת ענן (CNAPP)</div>
+                  <p class="text-xs text-slate-400 mt-0.5">הגנה מקיפה על AWS, Azure, GCP, קונטיינרים ומידע בענן.</p>
+                </button>
+                <button type="button" onclick="selectSolutionAndScroll('endpoint')" class="text-right p-3 rounded-xl hover:bg-obsidian-800 border border-transparent hover:border-slate-700 transition group/item">
+                  <div class="text-sm font-bold text-white group-hover/item:text-cyanpulse-400">נקודות קצה ו-XDR</div>
+                  <p class="text-xs text-slate-400 mt-0.5">בלימה אוטומטית של כופרה, תחנות עבודה, שרתים וניידים.</p>
+                </button>
+                <button type="button" onclick="selectSolutionAndScroll('email')" class="text-right p-3 rounded-xl hover:bg-obsidian-800 border border-transparent hover:border-slate-700 transition group/item">
+                  <div class="text-sm font-bold text-white group-hover/item:text-cyanpulse-400">מייל ושיתוף פעולה</div>
+                  <p class="text-xs text-slate-400 mt-0.5">מניעת פישינג מתקדם, BEC והתחזות ב-M365 ו-Google Workspace.</p>
+                </button>
+                <button type="button" onclick="selectSolutionAndScroll('soc')" class="col-span-2 text-right p-3 rounded-xl bg-gradient-to-l from-crimson-600/15 to-obsidian-800 hover:from-crimson-600/25 border border-crimson-500/30 transition group/item flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-white flex items-center gap-2">
+                      <span>שירותי MDR / SOC מנוהלים 24/7</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-crimson-500/20 text-crimson-300 border border-crimson-500/40">Enterprise SLA</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-0.5">צוות מומחי סייבר מנטר, חוקר ומגיב לאירועים מסביב לשעון בעברית ובאנגלית.</p>
+                  </div>
+                  <span class="text-crimson-400 text-lg font-bold">&larr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#solutions" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-obsidian-800/80 transition">יכולות ומוצרים</a>
+          <a href="#architecture" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-obsidian-800/80 transition">ארכיטקטורה ואמון</a>
+          <a href="#case-studies" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-obsidian-800/80 transition">תוצאות בארגונים</a>
+          <a href="#contact-section" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-obsidian-800/80 transition">צור קשר</a>
+        </nav>
+
+        <!-- Action Buttons (Desktop) -->
+        <div class="hidden lg:flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openDemoModal('פגישת ייעוץ והדגמה חיה')"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition duration-200"
+          >
+            בקש הדגמה לארגון
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-label="פתח תפריט ניווט"
+          class="lg:hidden p-2.5 rounded-xl bg-obsidian-800/90 border border-slate-700/80 text-slate-200 hover:text-white transition"
+        >
+          <svg id="mobile-menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="mobile-menu-icon-close" class="hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#solutions" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-100 hover:bg-obsidian-800">פתרונות אבטחה (NGFW, ענן, XDR, מייל, SOC)</a>
+      <a href="#architecture" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-100 hover:bg-obsidian-800">ארכיטקטורה ואמון ארגוני</a>
+      <a href="#case-studies" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-100 hover:bg-obsidian-800">הצלחות ומדדים בארגונים</a>
+      <a href="#contact-section" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-100 hover:bg-obsidian-800">טופס יצירת קשר</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="closeMobileMenu(); openDemoModal('בקשת הדגמה מהנייד');"
+          class="w-full py-3.5 px-4 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition"
+        >
+          בקש הדגמה ותיאום פגישה
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Enterprise Hero Section + Live SOC Telemetry Card -->
+    <section class="hero-radial cyber-grid-bg relative pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Hero Copy (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 text-right">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-800/90 border border-cyanpulse-500/30 text-cyanpulse-300 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-cyanpulse-400"></span>
+              <span>ארכיטקטורת Zero Trust מאוחדת לחברות וארגונים</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight text-white leading-[1.16]">
+              הגנת סייבר ארגונית
+              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-crimson-400 via-crimson-500 to-cyanpulse-400 mt-1">
+                מניעה מוקדמת, ענן ו-SOC 24/7
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              אנו מגנים על רשתות ארגוניות, סביבות ענן מרובות, נקודות קצה, תיבות מייל וזהויות מפני תקיפות כופר, פישינג מתקדם וניסיונות חדירה בזמן אמת — עם שילוב של טכנולוגיה אוטונומית וליווי אנושי צמוד.
+            </p>
+
+            <!-- CTA Row -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onclick="openDemoModal('הדגמה טכנית מותאמת לארגון')"
+                class="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition flex items-center justify-center gap-2"
+              >
+                <span>קבע הדגמה חיה עם מהנדס סייבר</span>
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <a
+                href="#solutions"
+                class="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-slate-100 bg-obsidian-800/90 hover:bg-obsidian-700 border border-slate-700 transition flex items-center justify-center gap-2"
+              >
+                <span>חקור פתרונות אבטחה</span>
+              </a>
+            </div>
+
+            <!-- Trust Badges Strip -->
+            <div class="pt-4 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-xl">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-white font-mono">99.8%</div>
+                <div class="text-xs text-slate-400 mt-0.5">חסימת איומי Zero-Day</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-cyanpulse-400 font-mono">&lt; 12 דק׳</div>
+                <div class="text-xs text-slate-400 mt-0.5">זמן תגובה ממוצע ב-SOC</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-crimson-400 font-mono">24/7/365</div>
+                <div class="text-xs text-slate-400 mt-0.5">ניטור ובלימה רציפה</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live SOC & Threat Telemetry Card (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-obsidian-900/95 border border-slate-700/80 shadow-card-elevated overflow-hidden">
+              <!-- Card Header -->
+              <div class="px-5 py-4 bg-obsidian-850 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-cyanpulse-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyanpulse-400"></span>
+                  </span>
+                  <div>
+                    <h2 class="text-sm font-bold text-white">AegisSOC Telemetry Feed</h2>
+                    <p class="text-[11px] text-slate-400">מודיעין איומים בזמן אמת • אזור ישראל ואירופה</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  DEFCON 4 • תקין
+                </span>
+              </div>
+
+              <!-- Telemetry Metrics -->
+              <div class="p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-obsidian-950/90 border border-slate-800">
+                    <div class="text-xs text-slate-400">מתקפות כופר שנבלמו</div>
+                    <div class="text-xl font-extrabold font-mono text-crimson-400 mt-1" id="metric-ransomware">1,428</div>
+                    <div class="text-[11px] text-emerald-400 mt-0.5">בלימה אוטומטית בטרם הצפנה</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-obsidian-950/90 border border-slate-800">
+                    <div class="text-xs text-slate-400">קישורי פישינג שנוטרלו</div>
+                    <div class="text-xl font-extrabold font-mono text-cyanpulse-400 mt-1" id="metric-phishing">9,364</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">מייל, Teams ודפדפנים ארגוניים</div>
+                  </div>
+                </div>
+
+                <!-- Live Event Stream -->
+                <div class="rounded-xl bg-obsidian-950 border border-slate-800/90 p-3.5">
+                  <div class="flex items-center justify-between text-xs text-slate-400 mb-2.5">
+                    <span class="font-semibold text-slate-300">אירועים אחרונים שטופלו</span>
+                    <span class="font-mono text-[11px] text-cyanpulse-400">LIVE</span>
+                  </div>
+                  <div id="soc-event-list" class="space-y-2 text-xs font-mono">
+                    <!-- Populated & updated dynamically via JS -->
+                  </div>
+                </div>
+
+                <!-- Environment Selector Preview inside SOC Card -->
+                <div class="pt-1 flex items-center justify-between gap-3 text-xs">
+                  <span class="text-slate-400">מצב פעולה נוכחי:</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="setTelemetryMode('enterprise')" id="mode-btn-enterprise" class="px-2.5 py-1 rounded-lg font-semibold bg-cyanpulse-500/20 text-cyanpulse-300 border border-cyanpulse-500/40 transition">
+                      ארגוני (Enterprise)
+                    </button>
+                    <button type="button" onclick="setTelemetryMode('smb')" id="mode-btn-smb" class="px-2.5 py-1 rounded-lg font-semibold bg-obsidian-800 text-slate-400 hover:text-slate-200 border border-slate-700 transition">
+                      עסקי מנוהל (MDR)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Solutions Tabs & Cards Section -->
+    <section id="solutions" class="py-16 lg:py-24 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-crimson-400">SOLUTIONS PORTFOLIO</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+            פתרונות אבטחת סייבר מקיפים לעסקים וארגונים
+          </h2>
+          <p class="text-slate-300 mt-3 text-base">
+            בחר תחום אבטחה כדי לצפות ביכולות הליבה, בארכיטקטורת ההגנה ובאופן שבו השירות מותאם לארגון שלך.
+          </p>
+        </div>
+
+        <!-- Interactive Category Tabs -->
+        <div role="tablist" aria-label="קטגוריות פתרונות אבטחה" class="flex flex-wrap gap-2.5 mb-8">
+          <button
+            type="button"
+            role="tab"
+            id="tab-network"
+            aria-selected="true"
+            onclick="switchSolutionTab('network')"
+            class="solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-crimson-600 text-white border-crimson-500 shadow-glow-crimson"
+          >
+            אבטחת רשת (NGFW)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-cloud"
+            aria-selected="false"
+            onclick="switchSolutionTab('cloud')"
+            class="solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-obsidian-900 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700"
+          >
+            אבטחת ענן (CNAPP)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-endpoint"
+            aria-selected="false"
+            onclick="switchSolutionTab('endpoint')"
+            class="solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-obsidian-900 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700"
+          >
+            נקודות קצה ו-XDR
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-email"
+            aria-selected="false"
+            onclick="switchSolutionTab('email')"
+            class="solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-obsidian-900 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700"
+          >
+            מייל ושיתוף פעולה
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-soc"
+            aria-selected="false"
+            onclick="switchSolutionTab('soc')"
+            class="solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-obsidian-900 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700"
+          >
+            שירותי MDR / SOC 24/7
+          </button>
+        </div>
+
+        <!-- Active Solution Showcase Panel -->
+        <div id="solution-showcase" class="rounded-2xl bg-obsidian-900 border border-slate-800 p-6 sm:p-8 shadow-card-elevated mb-12">
+          <!-- Dynamically rendered by JS -->
+        </div>
+
+        <!-- All 5 Core Pillars Overview Grid (Quick Comparison & Direct Selection) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800/90 hover:border-cyanpulse-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cyanpulse-500/15 border border-cyanpulse-500/30 flex items-center justify-center text-cyanpulse-400 font-bold mb-4">01</div>
+              <h3 class="text-lg font-bold text-white">חומות אש ואבטחת רשת (NGFW)</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                סינון תעבורה מוצפנת, מניעת חדירות (IPS), חיבור מאובטח לעובדים מרחוק וסניפים וניהול מדיניות אחיד.
+              </p>
+            </div>
+            <button type="button" onclick="switchSolutionTab('network')" class="mt-5 text-sm font-bold text-cyanpulse-400 hover:text-cyanpulse-300 self-start">
+              צפה בפרטי הפתרון &larr;
+            </button>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800/90 hover:border-cyanpulse-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cyanpulse-500/15 border border-cyanpulse-500/30 flex items-center justify-center text-cyanpulse-400 font-bold mb-4">02</div>
+              <h3 class="text-lg font-bold text-white">הגנה על סביבות ענן (Cloud Security)</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                איתור תצורות שגויות ב-AWS, Azure ו-GCP, אבטחת קונטיינרים (Kubernetes) וניטור תנועה בין עננים.
+              </p>
+            </div>
+            <button type="button" onclick="switchSolutionTab('cloud')" class="mt-5 text-sm font-bold text-cyanpulse-400 hover:text-cyanpulse-300 self-start">
+              צפה בפרטי הפתרון &larr;
+            </button>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800/90 hover:border-crimson-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold mb-4">03</div>
+              <h3 class="text-lg font-bold text-white">נקודות קצה, שרתים ו-XDR</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                זיהוי והכלה אוטומטית של נוזקות, ניצול חולשות (Exploits) ותוכנות כופר על מחשבים, שרתים וענן.
+              </p>
+            </div>
+            <button type="button" onclick="switchSolutionTab('endpoint')" class="mt-5 text-sm font-bold text-crimson-400 hover:text-crimson-300 self-start">
+              צפה בפרטי הפתרון &larr;
+            </button>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800/90 hover:border-cyanpulse-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cyanpulse-500/15 border border-cyanpulse-500/30 flex items-center justify-center text-cyanpulse-400 font-bold mb-4">04</div>
+              <h3 class="text-lg font-bold text-white">הגנה על דואר אלקטרוני ו-SaaS</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                חסימת פישינג ממוקד (Spear Phishing), התחזות למנהלים (BEC) וקישורים זדוניים ב-Microsoft 365 ו-Google Workspace.
+              </p>
+            </div>
+            <button type="button" onclick="switchSolutionTab('email')" class="mt-5 text-sm font-bold text-cyanpulse-400 hover:text-cyanpulse-300 self-start">
+              צפה בפרטי הפתרון &larr;
+            </button>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-obsidian-900/70 border border-slate-800/90 hover:border-crimson-500/40 transition flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 text-xs font-mono text-crimson-400 mb-2">
+                  <span>MANAGED DETECTION & RESPONSE</span>
+                </div>
+                <h3 class="text-xl font-bold text-white">מרכז בקרה וניטור מנוהל (MDR / SOC 24/7)</h3>
+                <p class="text-sm text-slate-300 mt-2 leading-relaxed max-w-2xl">
+                  אידיאלי לעסקים וארגונים ללא צוות SOC פנימי 24/7: ניטור רציף, ציד איומים יזום (Threat Hunting), תגובה מיידית לאירועים ודוחות הנהלה ותאימות תקנים.
+                </p>
+              </div>
+              <button type="button" onclick="switchSolutionTab('soc')" class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 transition shrink-0">
+                פרטי שירות MDR &larr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise Architecture & Trust Section -->
+    <section id="architecture" class="py-16 lg:py-24 bg-obsidian-900/60 border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyanpulse-400">ZERO TRUST ARCHITECTURE</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+              ארכיטקטורה שמאחדת מניעה, נראות ותגובה מהירה
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              במקום לנהל עשרות כלים מנותקים שיוצרים "עיוורון" והתראות שווא, המודל שלנו מחבר בין הרשת, הענן, הזהויות ותחנות הקצה תחת מדיניות אבטחה ברורה וניתנת למדידה.
+            </p>
+
+            <!-- Standards & Compliance Chips -->
+            <div class="pt-2">
+              <div class="text-xs font-semibold text-slate-400 mb-3">תאימות לסטנדרטים ורגולציות ארגוניות:</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-slate-700 text-xs font-mono text-slate-200">ISO/IEC 27001</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-slate-700 text-xs font-mono text-slate-200">SOC 2 Type II</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-slate-700 text-xs font-mono text-slate-200">GDPR &amp; הגנת הפרטיות</span>
+                <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-slate-700 text-xs font-mono text-slate-200">PCI-DSS Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Architectural Pillars -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-obsidian-950 border border-slate-800">
+              <div class="text-cyanpulse-400 font-mono text-xs font-bold mb-2">01 / PREVENTION FIRST</div>
+              <h3 class="text-lg font-bold text-white">חסימה לפני חדירה</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                בדיקת קבצים, קישורים ותעבורה בזמן אמת כדי למנוע את כניסת הנוזקה או הפישינג עוד לפני שהגיעה למשתמש.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian-950 border border-slate-800">
+              <div class="text-crimson-400 font-mono text-xs font-bold mb-2">02 / IDENTITY &amp; ACCESS</div>
+              <h3 class="text-lg font-bold text-white">אימות זהות רציף</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                אכיפת הרשאות מינימליות (Least Privilege), זיהוי חריגות בהתחברות ומניעת תנועה רוחבית ברשת הארגונית.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian-950 border border-slate-800">
+              <div class="text-cyanpulse-400 font-mono text-xs font-bold mb-2">03 / AUTOMATED CONTAINMENT</div>
+              <h3 class="text-lg font-bold text-white">הכלה אוטומטית בשניות</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                בידוד אוטומטי של תחנת קצה חשודה או חשבון מייל שנפרץ כדי לעצור התפשטות של מתקפת כופר.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian-950 border border-slate-800">
+              <div class="text-crimson-400 font-mono text-xs font-bold mb-2">04 / EXECUTIVE VISIBILITY</div>
+              <h3 class="text-lg font-bold text-white">שקיפות להנהלה ול-IT</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                ממצאים ברורים ללא רעש מיותר, תעדוף סיכונים עסקיים וליווי מקצועי שמתאים לצרכי החברה בפועל.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Case Metrics Section -->
+    <section id="case-studies" class="py-16 lg:py-24 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-crimson-400">PROVEN ENTERPRISE IMPACT</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+              תוצאות בשטח בארגונים וחברות צומחות
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            מדדים מייצגים מהטמעות אבטחה, שדרוג ארכיטקטורה וניהול SOC/MDR בסביבות ארגוניות מגוונות.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Case 1 -->
+          <div class="rounded-2xl bg-obsidian-900 border border-slate-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span class="font-semibold text-cyanpulse-400">פיננסים וביטוח • ~650 עובדים</span>
+                <span class="font-mono">NGFW + XDR</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">איחוד אבטחת רשת ותחנות קצה</h3>
+              <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                החלפת פתרונות מבוזרים במעטפת אחודה עם ניטור מלא על סניפים, עבודה היברידית ושרתים קריטיים.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-baseline justify-between">
+              <div>
+                <div class="text-2xl font-extrabold font-mono text-white">-78%</div>
+                <div class="text-xs text-slate-400">הפחתה בהתראות שווא לצוות</div>
+              </div>
+              <button type="button" onclick="openDemoModal('מקרה בוחן: פיננסים וביטוח (NGFW + XDR)')" class="text-xs font-bold text-cyanpulse-400 hover:text-cyanpulse-300">
+                בקש פירוט &larr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="rounded-2xl bg-obsidian-900 border border-slate-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span class="font-semibold text-crimson-400">תעשייה ולוגיסטיקה • ~1,200 עובדים</span>
+                <span class="font-mono">MDR 24/7 + EMAIL</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">בלימת ניסיונות כופר ופישינג שרשרת אספקה</h3>
+              <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                הפעלת מרכז ניטור 24/7 והגנה מתקדמת על תיבות מייל וספקים חיצוניים למניעת השבתת קווי ייצור.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-baseline justify-between">
+              <div>
+                <div class="text-2xl font-extrabold font-mono text-crimson-400">9 דק׳</div>
+                <div class="text-xs text-slate-400">זמן הכלה ממוצע לאירוע פעיל</div>
+              </div>
+              <button type="button" onclick="openDemoModal('מקרה בוחן: תעשייה ולוגיסטיקה (MDR 24/7)')" class="text-xs font-bold text-crimson-400 hover:text-crimson-300">
+                בקש פירוט &larr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="rounded-2xl bg-obsidian-900 border border-slate-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span class="font-semibold text-cyanpulse-400">טכנולוגיה ו-SaaS • ~320 עובדים</span>
+                <span class="font-mono">CLOUD + IAM</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">חיזוק אבטחת ענן ותאימות ל-ISO 27001</h3>
+              <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                סגירת פערי הרשאות ותצורה בסביבות ענן מרובות, הקשחת גישות מפתחים והיערכות מלאה לביקורות אבטחה.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-baseline justify-between">
+              <div>
+                <div class="text-2xl font-extrabold font-mono text-cyanpulse-400">100%</div>
+                <div class="text-xs text-slate-400">נראות על נכסי ענן וזהויות</div>
+              </div>
+              <button type="button" onclick="openDemoModal('מקרה בוחן: טכנולוגיה ו-SaaS (אבטחת ענן)')" class="text-xs font-bold text-cyanpulse-400 hover:text-cyanpulse-300">
+                בקש פירוט &larr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline Consultation & Demo Request Form Section -->
+    <section id="contact-section" class="py-16 lg:py-24 bg-obsidian-900/70 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-crimson-400">SCHEDULE CONSULTATION</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+              נתאים יחד מעטפת אבטחה לארגון שלך
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              השאר פרטים קצרים ונציג מקצועי יחזור אליך לתיאום שיחת אפיון, הדגמה חיה של המערכת או בדיקת מוכנות אבטחתית — ללא התחייבות.
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm text-slate-300">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-slate-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyanpulse-400 shrink-0"></span>
+                <span>התאמה לחברות צומחות, ארגונים בינוניים וגדולים</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-slate-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 shrink-0"></span>
+                <span>אפשרות לשילוב שירות מנוהל (MDR / SOC) או הטמעה לצוות ה-IT</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-slate-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span>מענה מהיר בעברית ובאנגלית</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-6 sm:p-8 shadow-card-elevated">
+              <form id="inline-consultation-form" onsubmit="handleFormSubmit(event, 'inline')" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inline-name" class="block text-xs font-bold text-slate-300 mb-1.5">שם מלא *</label>
+                    <input
+                      type="text"
+                      id="inline-name"
+                      name="name"
+                      required
+                      placeholder="לדוגמה: דניאל כהן"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label for="inline-company" class="block text-xs font-bold text-slate-300 mb-1.5">שם החברה / הארגון *</label>
+                    <input
+                      type="text"
+                      id="inline-company"
+                      name="company"
+                      required
+                      placeholder="שם הארגון"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inline-email" class="block text-xs font-bold text-slate-300 mb-1.5">אימייל עסקי *</label>
+                    <input
+                      type="email"
+                      id="inline-email"
+                      name="email"
+                      required
+                      placeholder="name@company.co.il"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label for="inline-phone" class="block text-xs font-bold text-slate-300 mb-1.5">טלפון ליצירת קשר *</label>
+                    <input
+                      type="tel"
+                      id="inline-phone"
+                      name="phone"
+                      required
+                      placeholder="050-0000000"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inline-size" class="block text-xs font-bold text-slate-300 mb-1.5">גודל הארגון (עובדים)</label>
+                    <select
+                      id="inline-size"
+                      name="size"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    >
+                      <option value="50-200">50 – 200 עובדים</option>
+                      <option value="200-1000" selected>200 – 1,000 עובדים</option>
+                      <option value="1000+">מעל 1,000 עובדים</option>
+                      <option value="under-50">עד 50 עובדים</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="inline-interest" class="block text-xs font-bold text-slate-300 mb-1.5">תחום עניין עיקרי</label>
+                    <select
+                      id="inline-interest"
+                      name="interest"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white focus:outline-none focus:border-cyanpulse-400 text-sm"
+                    >
+                      <option value="שירותי MDR / SOC מנוהלים 24/7">שירותי MDR / SOC מנוהלים 24/7</option>
+                      <option value="אבטחת רשת (NGFW)">אבטחת רשת (NGFW)</option>
+                      <option value="אבטחת ענן (CNAPP)">אבטחת ענן (CNAPP)</option>
+                      <option value="נקודות קצה ו-XDR">נקודות קצה ו-XDR</option>
+                      <option value="מייל ושיתוף פעולה">מייל ושיתוף פעולה</option>
+                      <option value="סקר מוכנות והערכת סיכונים">סקר מוכנות והערכת סיכונים</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inline-notes" class="block text-xs font-bold text-slate-300 mb-1.5">הערות / סביבת עבודה (אופציונלי)</label>
+                  <textarea
+                    id="inline-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="למשל: סביבת Microsoft 365 / AWS, סניפים מרוחקים, היערכות לתקן ISO 27001..."
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <span class="text-xs text-slate-400">המידע משמש לצורך יצירת קשר מקצועי בלבד.</span>
+                  <button
+                    type="submit"
+                    class="px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition"
+                  >
+                    שלח בקשה להדגמה וייעוץ
+                  </button>
+                </div>
+              </form>
+
+              <!-- Instant Confirmation Box (Inline) -->
+              <div id="inline-confirmation" class="hidden rounded-2xl bg-emerald-950/35 border border-emerald-500/40 p-6 text-right space-y-3">
+                <div class="flex items-center gap-2.5 text-emerald-300 font-bold text-lg">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300">&#10003;</span>
+                  <span>הבקשה התקבלה בהצלחה</span>
+                </div>
+                <p id="inline-confirmation-details" class="text-sm text-slate-200 leading-relaxed"></p>
+                <div class="pt-2">
+                  <button type="button" onclick="resetForm('inline')" class="text-xs font-bold text-cyanpulse-400 hover:text-cyanpulse-300 underline">
+                    שלח פנייה נוספת
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian-950 border-t border-slate-800/90 pt-12 pb-10 text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center text-white font-bold text-sm">AG</div>
+            <span class="text-base font-extrabold text-white">AEGIS<span class="text-crimson-500">GUARD</span></span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            פתרונות אבטחת סייבר מתקדמים, ארכיטקטורת Zero Trust ומרכז ניטור ותגובה (SOC/MDR) לחברות, מפעלים וארגונים.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">פתרונות</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button type="button" onclick="selectSolutionAndScroll('network')" class="hover:text-cyanpulse-400 transition">אבטחת רשת (NGFW)</button></li>
+            <li><button type="button" onclick="selectSolutionAndScroll('cloud')" class="hover:text-cyanpulse-400 transition">אבטחת ענן (CNAPP)</button></li>
+            <li><button type="button" onclick="selectSolutionAndScroll('endpoint')" class="hover:text-cyanpulse-400 transition">נקודות קצה ו-XDR</button></li>
+            <li><button type="button" onclick="selectSolutionAndScroll('email')" class="hover:text-cyanpulse-400 transition">מייל ושיתוף פעולה</button></li>
+            <li><button type="button" onclick="selectSolutionAndScroll('soc')" class="hover:text-cyanpulse-400 transition">שירותי MDR / SOC 24/7</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">הארגון</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#architecture" class="hover:text-white transition">ארכיטקטורה ואמון</a></li>
+            <li><a href="#case-studies" class="hover:text-white transition">תוצאות ומדדים</a></li>
+            <li><a href="#contact-section" class="hover:text-white transition">תיאום הדגמה</a></li>
+            <li><button type="button" onclick="openDemoModal('בקשת מידע על תאימות ותקנים')" class="hover:text-white transition">תאימות ותקנים</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">יצירת קשר ו-SOC</h4>
+          <ul class="space-y-2 text-xs">
+            <li>מוקד איומים ו-SOC: <span class="text-white font-mono">24/7</span></li>
+            <li>טלפון ארגוני: <span class="text-white font-mono">03-790-4400</span></li>
+            <li>אימייל: <span class="text-cyanpulse-400 font-mono">enterprise@aegisguard-demo.example</span></li>
+            <li>מיקום: <span class="text-slate-300">תל אביב, ישראל</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© <span id="current-year">2026</span> AegisGuard Cyber Defense. כל הזכויות שמורות.</span>
+        <span>אתר הדגמה עסקי לאבטחת סייבר ארגונית</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Consultation / Demo Request Modal -->
+  <div
+    id="demo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-lg rounded-2xl bg-obsidian-900 border border-slate-700 shadow-card-elevated p-6 sm:p-7 text-right max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-mono font-bold text-crimson-400 uppercase">ENTERPRISE DEMO &amp; CONSULTATION</span>
+          <h3 id="demo-modal-title" class="text-xl font-extrabold text-white mt-0.5">בקשת הדגמה וייעוץ אבטחה</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDemoModal()"
+          aria-label="סגור חלון"
+          class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-obsidian-800 transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="modal-consultation-form" onsubmit="handleFormSubmit(event, 'modal')" class="space-y-4 mt-5">
+        <input type="hidden" id="modal-topic-hidden" name="topic" value="פגישת ייעוץ והדגמה חיה" />
+
+        <div>
+          <label for="modal-name" class="block text-xs font-bold text-slate-300 mb-1">שם מלא *</label>
+          <input
+            type="text"
+            id="modal-name"
+            name="name"
+            required
+            placeholder="השם שלך"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modal-company" class="block text-xs font-bold text-slate-300 mb-1">שם החברה *</label>
+            <input
+              type="text"
+              id="modal-company"
+              name="company"
+              required
+              placeholder="שם הארגון"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+            />
+          </div>
+          <div>
+            <label for="modal-phone" class="block text-xs font-bold text-slate-300 mb-1">טלפון *</label>
+            <input
+              type="tel"
+              id="modal-phone"
+              name="phone"
+              required
+              placeholder="050-0000000"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-email" class="block text-xs font-bold text-slate-300 mb-1">אימייל עסקי *</label>
+          <input
+            type="email"
+            id="modal-email"
+            name="email"
+            required
+            placeholder="name@company.co.il"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyanpulse-400 text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="modal-focus" class="block text-xs font-bold text-slate-300 mb-1">מה מעניין אותך לבדוק?</label>
+          <select
+            id="modal-focus"
+            name="focus"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white focus:outline-none focus:border-cyanpulse-400 text-sm"
+          >
+            <option value="הדגמה מלאה של מעטפת האבטחה">הדגמה מלאה של מעטפת האבטחה</option>
+            <option value="שירותי MDR / SOC 24/7 מנוהלים">שירותי MDR / SOC 24/7 מנוהלים</option>
+            <option value="אבטחת רשת וענן (NGFW / Cloud)">אבטחת רשת וענן (NGFW / Cloud)</option>
+            <option value="נקודות קצה, XDR והגנה על מייל">נקודות קצה, XDR והגנה על מייל</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition mt-2"
+        >
+          אישור ושליחת בקשה
+        </button>
+      </form>
+
+      <!-- Instant Confirmation inside Modal -->
+      <div id="modal-confirmation" class="hidden mt-5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 p-5 space-y-3">
+        <div class="flex items-center gap-2 text-emerald-300 font-bold text-base">
+          <span>&#10003;</span>
+          <span>הבקשה נשלחה בהצלחה</span>
+        </div>
+        <p id="modal-confirmation-details" class="text-sm text-slate-200 leading-relaxed"></p>
+        <button
+          type="button"
+          onclick="closeDemoModal()"
+          class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 transition"
+        >
+          סגור חלון
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Solutions data for interactive tabs and dropdown navigation
+     */
+    const SOLUTIONS_DATA = {
+      network: {
+        badge: 'NETWORK SECURITY & ZERO TRUST ACCESS',
+        title: 'אבטחת רשת מתקדמת (Next-Gen Firewall & Secure Access)',
+        summary: 'הגנה על רשתות ארגוניות, מרכזי נתונים, סניפים ועובדים מרוחקים מפני חדירות, נוזקות מתקדמות ותנועה לא מורשית — כולל פענוח וניתוח תעבורה מוצפנת.',
+        highlights: [
+          'חסימת חדירות (IPS) ומניעת ניצול חולשות בזמן אמת',
+          'חיבור מאובטח לעובדים מרחוק וסניפים ללא פגיעה בביצועים',
+          'ניהול מדיניות אחיד וברור לכלל נקודות הכניסה והיציאה של הארגון',
+          'התאמה מלאה לרשתות מקומיות, היברידיות וסביבות ענן'
+        ],
+        idealFor: 'ארגונים עם סניפים, שרתים מקומיים, צוותי עבודה היברידיים ודרישות אבטחת רשת מחמירות.',
+        ctaLabel: 'תאם הדגמת אבטחת רשת'
+      },
+      cloud: {
+        badge: 'MULTI-CLOUD & WORKLOAD PROTECTION',
+        title: 'אבטחת ענן וקונטיינרים (Cloud Security)',
+        summary: 'נראות ואבטחה מקיפה לסביבות ענן ציבורי ופרטי (AWS, Azure, GCP), שירותי ענן, קונטיינרים ומידע רגיש — תוך זיהוי מיידי של תצורות שגויות והרשאות עודפות.',
+        highlights: [
+          'איתור ותיקון תצורות שגויות (Misconfigurations) בענן לפני ניצולן',
+          'אבטחת קונטיינרים וסביבות פיתוח ללא האטת צוותי DevOps',
+          'ניטור פעילות חריגה של זהויות, שירותים ונתונים בענן',
+          'אכיפת מדיניות אבטחה אחודה בין עננים וסביבות מקומיות'
+        ],
+        idealFor: 'חברות טכנולוגיה, ארגונים שעוברים לענן או מריצים מערכות קריטיות בענן.',
+        ctaLabel: 'תאם סקירת אבטחת ענן'
+      },
+      endpoint: {
+        badge: 'ENDPOINT, SERVER & XDR DEFENSE',
+        title: 'הגנה על נקודות קצה, שרתים ו-XDR',
+        summary: 'זיהוי, בלימה והכלה אוטומטית של תוכנות כופר, נוזקות מתקדמות וניסיונות השתלטות על מחשבים ניידים, תחנות עבודה ושרתים — עם חיבור נתונים רוחבי (XDR).',
+        highlights: [
+          'בלימת תקיפות כופר וניסיונות הצפנה בשלבים המוקדמים',
+          'בידוד אוטומטי של תחנת קצה או שרת חריג למניעת התפשטות',
+          'הגנה על עובדים במשרד ובבית ללא תלות ברשת הפנימית',
+          'חקירה מהירה של שרשרת התקיפה וציר הזמן של האירוע'
+        ],
+        idealFor: 'כל עסק או ארגון המעוניין בהגנה חזקה ומהירה על תחנות העבודה והשרתים שלו.',
+        ctaLabel: 'בקש הדגמת XDR ונקודות קצה'
+      },
+      email: {
+        badge: 'EMAIL & COLLABORATION SECURITY',
+        title: 'הגנה על דואר אלקטרוני וכלי שיתוף פעולה',
+        summary: 'שכבת הגנה ייעודית ל-Microsoft 365, Google Workspace וכלי תקשורת ארגוניים — לחסימת פישינג מתקדם, התחזות להנהלה (BEC), קישורים מסוכנים וקבצים זדוניים.',
+        highlights: [
+          'זיהוי ניסיונות התחזות למנהלים, ספקים וגורמים כספיים (BEC)',
+          'בדיקת קישורים וקבצים בזמן אמת גם לאחר קבלת ההודעה',
+          'צמצום משמעותי של מיילי פישינג שמגיעים לתיבות העובדים',
+          'חיבור מהיר ללא שינוי תשתיות דואר מורכב'
+        ],
+        idealFor: 'ארגונים שבהם המייל והתקשורת הדיגיטלית הם ערוץ עבודה מרכזי ויעד תכוף לתקיפות.',
+        ctaLabel: 'בדוק הגנה על המייל הארגוני'
+      },
+      soc: {
+        badge: '24/7 MANAGED DETECTION & RESPONSE',
+        title: 'שירותי ניטור, חקירה ותגובה מנוהלים (MDR / SOC 24/7)',
+        summary: 'מרכז בקרת סייבר (SOC) הפועל עבורך 24/7: ניטור רציף של התראות, חקירת אירועים עמוקה, תגובה מהירה לאיומים וליווי צמוד לצוות ה-IT ולהנהלה.',
+        highlights: [
+          'כיסוי 24/7/365 כולל סופי שבוע, חגים ושעות לילה',
+          'ציד איומים יזום (Threat Hunting) ותגובה מהירה לאירועים פעילים',
+          'דוחות תקופתיים ברורים להנהלה ולצרכי בקרה ותאימות',
+          'פתרון אידיאלי לחברות ללא צוות SOC ייעודי או שרוצות לתגבר אותו'
+        ],
+        idealFor: 'עסקים וארגונים שרוצים שקט תפעולי, מענה אנושי מהיר וזיהוי אירועים בזמן אמת.',
+        ctaLabel: 'שיחה על שירות MDR / SOC'
+      }
+    };
+
+    /**
+     * Telemetry event presets for live SOC card
+     */
+    const TELEMETRY_EVENTS = {
+      enterprise: [
+        { time: 'כעת', tag: 'RANSOMWARE', color: 'text-crimson-400', msg: 'נחסם ניסיון הצפנת קבצים בשרת בדיקה — בודד אוטומטית' },
+        { time: 'לפני 2 דק׳', tag: 'CLOUD IAM', color: 'text-cyanpulse-400', msg: 'נבלמה גישה חריגה מחשבון ענן מחוץ למדיניות' },
+        { time: 'לפני 5 דק׳', tag: 'EMAIL BEC', color: 'text-amber-300', msg: 'סונן מייל התחזות לספק תשלומים ב-Microsoft 365' }
+      ],
+      smb: [
+        { time: 'כעת', tag: 'MDR SOC', color: 'text-cyanpulse-400', msg: 'אנליסט SOC אישר ונטרל קישור פישינג שדווח ע״י משתמש' },
+        { time: 'לפני 3 דק׳', tag: 'ENDPOINT', color: 'text-crimson-400', msg: 'נחסמה הרצת סקריפט חשוד בתחנת קצה מרוחקת' },
+        { time: 'לפני 7 דק׳', tag: 'FIREWALL', color: 'text-emerald-400', msg: 'עודכנה חסימת סריקת פורטים אוטומטית מול סניף' }
+      ]
+    };
+
+    let currentTelemetryMode = 'enterprise';
+    let currentActiveTab = 'network';
+
+    /**
+     * Switches active solution tab and updates the showcase card
+     */
+    function switchSolutionTab(tabKey) {
+      if (!SOLUTIONS_DATA[tabKey]) return;
+      currentActiveTab = tabKey;
+
+      const tabs = document.querySelectorAll('.solution-tab');
+      tabs.forEach((btn) => {
+        const isSelected = btn.id === `tab-${tabKey}`;
+        btn.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          btn.className = 'solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-crimson-600 text-white border-crimson-500 shadow-glow-crimson';
+        } else {
+          btn.className = 'solution-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-obsidian-900 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700';
+        }
+      });
+
+      const data = SOLUTIONS_DATA[tabKey];
+      const showcase = document.getElementById('solution-showcase');
+      if (!showcase) return;
+
+      const highlightsHtml = data.highlights
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5 text-sm text-slate-200">
+            <span class="text-cyanpulse-400 font-bold mt-0.5">&#10003;</span>
+            <span>${item}</span>
+          </li>`
+        )
+        .join('');
+
+      showcase.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-mono font-bold text-cyanpulse-400 uppercase tracking-wider">${data.badge}</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${data.title}</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${data.summary}</p>
+            <ul class="space-y-2.5 pt-1">${highlightsHtml}</ul>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-6 space-y-4">
+              <div class="text-xs font-mono font-bold text-crimson-400">למי זה מתאים במיוחד?</div>
+              <p class="text-sm text-slate-200 leading-relaxed">${data.idealFor}</p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="openDemoModal('${data.title}')"
+                  class="w-full py-3.5 px-4 rounded-xl text-sm font-bold text-white bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson transition"
+                >
+                  ${data.ctaLabel} &larr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Selects a solution tab from the dropdown/footer and scrolls smoothly to solutions
+     */
+    function selectSolutionAndScroll(tabKey) {
+      closeSolutionsDropdown();
+      switchSolutionTab(tabKey);
+      const section = document.getElementById('solutions');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Updates the live SOC telemetry feed inside the hero card
+     */
+    function renderTelemetryEvents() {
+      const listEl = document.getElementById('soc-event-list');
+      if (!listEl) return;
+
+      const events = TELEMETRY_EVENTS[currentTelemetryMode] || TELEMETRY_EVENTS.enterprise;
+      listEl.innerHTML = events
+        .map(
+          (ev) => `
+          <div class="p-2.5 rounded-lg bg-obsidian-900/90 border border-slate-800/80 flex items-start justify-between gap-2">
+            <div class="space-y-0.5">
+              <span class="inline-block text-[10px] font-bold ${ev.color}">[${ev.tag}]</span>
+              <p class="text-slate-200 font-sans text-xs leading-snug">${ev.msg}</p>
+            </div>
+            <span class="text-[10px] text-slate-500 shrink-0">${ev.time}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    /**
+     * Switches between Enterprise and Managed MDR telemetry view
+     */
+    function setTelemetryMode(mode) {
+      currentTelemetryMode = mode;
+      const btnEnt = document.getElementById('mode-btn-enterprise');
+      const btnSmb = document.getElementById('mode-btn-smb');
+
+      if (mode === 'enterprise') {
+        btnEnt.className = 'px-2.5 py-1 rounded-lg font-semibold bg-cyanpulse-500/20 text-cyanpulse-300 border border-cyanpulse-500/40 transition';
+        btnSmb.className = 'px-2.5 py-1 rounded-lg font-semibold bg-obsidian-800 text-slate-400 hover:text-slate-200 border border-slate-700 transition';
+      } else {
+        btnSmb.className = 'px-2.5 py-1 rounded-lg font-semibold bg-crimson-500/20 text-crimson-300 border border-crimson-500/40 transition';
+        btnEnt.className = 'px-2.5 py-1 rounded-lg font-semibold bg-obsidian-800 text-slate-400 hover:text-slate-200 border border-slate-700 transition';
+      }
+
+      renderTelemetryEvents();
+    }
+
+    /**
+     * Subtly increments threat counter numbers to simulate active telemetry
+     */
+    function startLiveCounters() {
+      let ransomwareCount = 1428;
+      let phishingCount = 9364;
+
+      setInterval(() => {
+        try {
+          ransomwareCount += Math.random() > 0.65 ? 1 : 0;
+          phishingCount += Math.floor(Math.random() * 3) + 1;
+
+          const rEl = document.getElementById('metric-ransomware');
+          const pEl = document.getElementById('metric-phishing');
+          if (rEl) rEl.textContent = ransomwareCount.toLocaleString('en-US');
+          if (pEl) pEl.textContent = phishingCount.toLocaleString('en-US');
+        } catch (err) {
+          // Safe fallback if element is not present
+        }
+      }, 4500);
+    }
+
+    /**
+     * Desktop Solutions Dropdown controls
+     */
+    const dropdownBtn = document.getElementById('solutions-dropdown-btn');
+    const dropdownMenu = document.getElementById('solutions-dropdown-menu');
+    const dropdownChevron = document.getElementById('solutions-chevron');
+
+    function closeSolutionsDropdown() {
+      if (!dropdownMenu || !dropdownBtn) return;
+      dropdownMenu.classList.add('hidden');
+      dropdownBtn.setAttribute('aria-expanded', 'false');
+      if (dropdownChevron) dropdownChevron.classList.remove('rotate-180');
+    }
+
+    if (dropdownBtn && dropdownMenu) {
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          dropdownMenu.classList.remove('hidden');
+          dropdownBtn.setAttribute('aria-expanded', 'true');
+          if (dropdownChevron) dropdownChevron.classList.add('rotate-180');
+        } else {
+          closeSolutionsDropdown();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('solutions-dropdown-wrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          closeSolutionsDropdown();
+        }
+      });
+    }
+
+    /**
+     * Mobile Menu controls
+     */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
+
+    function closeMobileMenu() {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    }
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          if (iconOpen) iconOpen.classList.add('hidden');
+          if (iconClose) iconClose.classList.remove('hidden');
+        } else {
+          closeMobileMenu();
+        }
+      });
+    }
+
+    /**
+     * Consultation / Demo Modal controls
+     */
+    function openDemoModal(topicText) {
+      const modal = document.getElementById('demo-modal');
+      const titleEl = document.getElementById('demo-modal-title');
+      const topicInput = document.getElementById('modal-topic-hidden');
+      const formEl = document.getElementById('modal-consultation-form');
+      const confEl = document.getElementById('modal-confirmation');
+
+      if (titleEl && topicText) {
+        titleEl.textContent = topicText;
+      }
+      if (topicInput && topicText) {
+        topicInput.value = topicText;
+      }
+      if (formEl) formEl.classList.remove('hidden');
+      if (confEl) confEl.classList.add('hidden');
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('demo-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'demo-modal') {
+        closeDemoModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDemoModal();
+        closeSolutionsDropdown();
+      }
+    });
+
+    /**
+     * Handles both inline and modal form submissions with instant confirmation
+     */
+    function handleFormSubmit(event, source) {
+      event.preventDefault();
+
+      try {
+        const form = event.target;
+        const formData = new FormData(form);
+        const name = (formData.get('name') || '').toString().trim();
+        const company = (formData.get('company') || '').toString().trim();
+        const email = (formData.get('email') || '').toString().trim();
+        const focus = (formData.get('interest') || formData.get('focus') || formData.get('topic') || '').toString().trim();
+
+        const summaryText = `תודה ${name} מ-${company}. פרטי הבקשה בנושא "${focus}" נרשמו, ואישור נשלח לכתובת ${email}. מהנדס אבטחת מידע ייצור עמך קשר בהקדם.`;
+
+        if (source === 'inline') {
+          const confBox = document.getElementById('inline-confirmation');
+          const detailsEl = document.getElementById('inline-confirmation-details');
+          form.classList.add('hidden');
+          if (detailsEl) detailsEl.textContent = summaryText;
+          if (confBox) confBox.classList.remove('hidden');
+        } else {
+          const confBox = document.getElementById('modal-confirmation');
+          const detailsEl = document.getElementById('modal-confirmation-details');
+          form.classList.add('hidden');
+          if (detailsEl) detailsEl.textContent = summaryText;
+          if (confBox) confBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Form submission error:', err);
+      }
+    }
+
+    /**
+     * Resets inline form for an additional inquiry
+     */
+    function resetForm(source) {
+      if (source === 'inline') {
+        const form = document.getElementById('inline-consultation-form');
+        const confBox = document.getElementById('inline-confirmation');
+        if (form) {
+          form.reset();
+          form.classList.remove('hidden');
+        }
+        if (confBox) confBox.classList.add('hidden');
+      }
+    }
+
+    // Initialize page on load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchSolutionTab('network');
+      renderTelemetryEvents();
+      startLiveCounters();
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    });
+  </script>
+</body>
+</html>
